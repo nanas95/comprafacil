@@ -1,0 +1,4 @@
+import { ShoppingItemCard } from "@/components/shopping/shopping-item-card";
+import type { ShoppingItem, ShoppingItemInput } from "@/types/shopping-item";
+type Props = { title: string; items: ShoppingItem[]; busyId: string | null; onToggle: (item: ShoppingItem) => Promise<void>; onEdit: (id: string, values: ShoppingItemInput) => Promise<void>; onDelete: (item: ShoppingItem) => Promise<void> };
+export function ShoppingList({ title, items, busyId, onToggle, onEdit, onDelete }: Props) { return <section><h2 className="mb-3 text-lg font-bold">{title} <span className="text-slate-500">({items.length})</span></h2>{items.length ? <div className="grid gap-3">{items.map((item) => <ShoppingItemCard key={item.id} item={item} busy={busyId === item.id} onToggle={onToggle} onEdit={onEdit} onDelete={onDelete} />)}</div> : <p className="rounded-xl border border-dashed bg-white p-5 text-sm text-slate-600">No hay productos en esta sección.</p>}</section>; }
